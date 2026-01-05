@@ -1,0 +1,47 @@
+{
+  "pipeline_version": "2.0.0",
+  "run_timestamp": "2026-01-04T03:59:35.652397",
+  "config": {
+    "input_file": "population_total_raw.parquet",
+    "output_file": "population_total_processed.parquet",
+    "output_partitioned": true,
+    "partition_column": "decade",
+    "imputation_strategy": "median",
+    "imputation_constant": null,
+    "imputation_group_by": null,
+    "outlier_method": "iqr",
+    "outlier_threshold": 1.5,
+    "outlier_action": "flag",
+    "duplicate_subset": [
+      "country_id",
+      "year"
+    ],
+    "duplicate_keep": "first",
+    "duplicate_sort_by": [
+      "country_id",
+      "year"
+    ],
+    "normalize_whitespace": true,
+    "normalize_casing": true,
+    "remove_special_chars": false,
+    "min_data_quality_score": 50,
+    "require_country_filter": true,
+    "filter_column": "country_iso3",
+    "generate_quality_report": true,
+    "generate_metadata": true
+  },
+  "input": {
+    "rows": 17290,
+    "columns": 5,
+    "file": "population_total_raw.parquet"
+  },
+  "output": {
+    "rows": 14105,
+    "columns": 9,
+    "file": "population_total_processed.parquet"
+  },
+  "transformations": {
+    "duplicates_removed": 3185,
+    "aggregates_filtered": 49
+  }
+}

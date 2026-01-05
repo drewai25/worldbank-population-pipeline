@@ -1,0 +1,37 @@
+input_file: population_total_raw.parquet
+output_file: population_total_processed.parquet
+output_partitioned: true
+partition_column: decade
+
+imputation:
+  strategy: median
+  constant_value: null
+  group_by: null
+
+outliers:
+  method: iqr
+  threshold: 1.5
+  action: flag
+
+duplicates:
+  subset:
+    - country_id
+    - year
+  keep: first
+  sort_by:
+    - country_id
+    - year
+
+strings:
+  normalize_whitespace: true
+  normalize_casing: true
+  remove_special_chars: false
+
+quality:
+  min_score: 50
+  require_country_filter: true
+  filter_column: country_iso3
+
+reporting:
+  generate_quality_report: true
+  generate_metadata: true

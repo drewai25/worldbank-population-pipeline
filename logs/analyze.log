@@ -1,0 +1,32 @@
+2026-01-02 22:19:34,955 - INFO - Loading cleaned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 22:19:35,064 - INFO - ✓ Loaded 14,105 rows × 9 columns
+2026-01-02 22:19:35,093 - INFO - ✓ Saved analytics tables to data/analytics/
+2026-01-02 22:19:35,674 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/top10_population_2024.png
+2026-01-02 22:19:35,927 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/barbados_population_trend.png
+2026-01-02 22:19:36,139 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/barbados_yoy_growth.png
+2026-01-02 22:19:36,146 - ERROR - ❌ Error: Missing optional dependency 'tabulate'.  Use pip or conda to install tabulate.
+2026-01-02 22:22:08,492 - INFO - Loading cleaned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 22:22:08,615 - INFO - ✓ Loaded 14,105 rows × 9 columns
+2026-01-02 22:22:08,651 - INFO - ✓ Saved analytics tables to data/analytics/
+2026-01-02 22:22:09,116 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/top10_population_2024.png
+2026-01-02 22:22:09,369 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/barbados_population_trend.png
+2026-01-02 22:22:09,579 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/barbados_yoy_growth.png
+2026-01-02 22:22:09,589 - INFO - ✓ Wrote insights report: /home/drewai/fellowship-practice/population-data-pipeline/reports/key_insights.md
+2026-01-02 22:22:09,589 - INFO - ✅ ANALYTICS COMPLETE
+2026-01-04 03:04:57,460 - INFO - ======================================================================
+2026-01-04 03:04:57,461 - INFO - WORLD BANK POPULATION ANALYTICS
+2026-01-04 03:04:57,461 - INFO - ======================================================================
+2026-01-04 03:04:57,463 - INFO - Loading cleaned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-04 03:04:57,626 - INFO - ✓ Loaded 14,105 rows × 9 columns
+2026-01-04 03:04:57,633 - INFO - Latest year in dataset: 2024
+2026-01-04 03:04:57,633 - INFO - Generating analytics tables...
+2026-01-04 03:04:57,672 - INFO - ✓ Saved analytics tables to data/analytics/
+2026-01-04 03:04:57,672 - INFO - Generating charts...
+2026-01-04 03:04:58,345 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/top10_population_2024.png
+2026-01-04 03:04:58,634 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/barbados_population_trend.png
+2026-01-04 03:04:58,945 - INFO - ✓ Saved chart: /home/drewai/fellowship-practice/population-data-pipeline/reports/figures/barbados_yoy_growth.png
+2026-01-04 03:04:58,946 - INFO - Writing insights report...
+2026-01-04 03:04:58,962 - INFO - ✓ Wrote insights report: /home/drewai/fellowship-practice/population-data-pipeline/reports/key_insights.md
+2026-01-04 03:04:58,962 - INFO - ======================================================================
+2026-01-04 03:04:58,962 - INFO - ✅ ANALYTICS COMPLETE
+2026-01-04 03:04:58,963 - INFO - ======================================================================

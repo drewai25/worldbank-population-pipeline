@@ -1,0 +1,12 @@
+2026-01-02 17:00:01,959 - INFO - ======================================================================
+2026-01-02 17:00:01,959 - INFO - DATA INSPECTION & PROFILING
+2026-01-02 17:00:01,959 - INFO - ======================================================================
+2026-01-02 17:00:01,959 - INFO - Loading: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-02 17:00:02,095 - INFO - Loaded 17,290 rows × 5 columns
+2026-01-02 17:00:02,095 - INFO - Profiling data...
+2026-01-02 17:00:02,130 - INFO - Generating report...
+2026-01-02 17:00:02,131 - INFO - Report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/data_profile.md
+2026-01-02 17:00:02,131 - INFO - ======================================================================
+2026-01-02 17:00:02,131 - INFO - ✅ INSPECTION COMPLETE
+2026-01-02 17:00:02,131 - INFO -    Report: reports/data_profile.md
+2026-01-02 17:00:02,131 - INFO - ======================================================================

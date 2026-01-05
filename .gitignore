@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/raw/*.parquet
+data/raw/*.csv
+data/processed/*.parquet
+data/analytics/*.csv
+logs/*.log
+reports/*.md
+reports/*.json
+reports/*.docx
+reports/figures/*.png
+.vscode/
+.DS_Store

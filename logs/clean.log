@@ -1,0 +1,497 @@
+2026-01-02 17:10:00,619 - __main__ - INFO - ======================================================================
+2026-01-02 17:10:00,619 - __main__ - INFO - WORLD BANK POPULATION DATA CLEANING
+2026-01-02 17:10:00,619 - __main__ - INFO - Version: 2.0.0
+2026-01-02 17:10:00,619 - __main__ - INFO - Run Time: 2026-01-02 17:10:00
+2026-01-02 17:10:00,619 - __main__ - INFO - ======================================================================
+2026-01-02 17:10:00,619 - __main__ - INFO - 
+Loading config: /home/drewai/fellowship-practice/population-data-pipeline/config/cleaning_config.yaml
+2026-01-02 17:10:00,622 - __main__ - INFO - ✓ Config loaded
+2026-01-02 17:10:00,622 - __main__ - INFO - 
+Loading raw data: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-02 17:10:00,738 - __main__ - INFO - ✓ Loaded 17,290 rows × 5 columns
+2026-01-02 17:10:00,738 - __main__ - INFO - ======================================================================
+2026-01-02 17:10:00,738 - __main__ - INFO - STARTING DATA CLEANING PIPELINE
+2026-01-02 17:10:00,738 - __main__ - INFO - ======================================================================
+2026-01-02 17:10:00,738 - __main__ - INFO - 
+Step 1: Removing duplicates...
+2026-01-02 17:10:00,761 - __main__ - INFO - ✓ No duplicates found
+2026-01-02 17:10:00,762 - __main__ - INFO - 
+Step 2: Normalizing strings...
+2026-01-02 17:10:00,804 - __main__ - INFO - ✓ Normalized 3 string columns
+2026-01-02 17:10:00,804 - __main__ - INFO - 
+Step 3: Converting data types...
+2026-01-02 17:10:00,805 - __main__ - INFO - 
+Step 4: Filtering to countries (using country_iso3)...
+2026-01-02 17:10:00,818 - __main__ - INFO - ✓ Filtered from 266 to 217 entities
+2026-01-02 17:10:00,818 - __main__ - INFO -   Removed 49 aggregates (3,185 rows)
+2026-01-02 17:10:00,818 - __main__ - INFO - 
+Step 5: Handling missing values...
+2026-01-02 17:10:00,818 - __main__ - INFO - Detecting missing values...
+2026-01-02 17:10:00,824 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 17:10:00,825 - __main__ - INFO -   population_total: 30 (0.21%)
+2026-01-02 17:10:00,827 - __main__ - INFO -   population_total: Imputed 30 values using median
+2026-01-02 17:10:00,828 - __main__ - INFO - 
+Step 6: Detecting outliers...
+2026-01-02 17:10:00,830 - __main__ - INFO -   population_total (IQR): Found 1,925 outliers
+2026-01-02 17:10:00,830 - __main__ - INFO -   Added outlier flag column: population_total_is_outlier
+2026-01-02 17:10:00,831 - __main__ - INFO - 
+Step 7: Adding derived fields...
+2026-01-02 17:10:00,835 - __main__ - INFO - ✓ Derived fields added: decade, has_population_data, data_quality_score
+2026-01-02 17:10:00,835 - __main__ - INFO - 
+✓ Cleaning pipeline complete
+2026-01-02 17:10:00,835 - __main__ - INFO - 
+Validation:
+2026-01-02 17:10:00,836 - __main__ - INFO -   Input rows: 17,290
+2026-01-02 17:10:00,836 - __main__ - INFO -   Output rows: 14,105
+2026-01-02 17:10:00,836 - __main__ - INFO -   Countries: 217
+2026-01-02 17:10:00,836 - __main__ - INFO -   Year range: 1960 - 2024
+2026-01-02 17:10:00,837 - __main__ - INFO -   Avg quality score: 100.0/100
+2026-01-02 17:10:00,837 - __main__ - INFO - 
+Saving processed data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 17:10:00,854 - __main__ - INFO - ✓ Saved: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 17:10:00,854 - __main__ - INFO - 
+Saving partitioned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_partitioned.parquet
+2026-01-02 17:10:00,882 - __main__ - INFO - ✓ Saved partitioned by decade
+2026-01-02 17:10:00,882 - __main__ - INFO - 
+Generating quality report...
+2026-01-02 17:10:00,882 - __main__ - INFO - Detecting missing values...
+2026-01-02 17:10:00,887 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 17:10:00,887 - __main__ - INFO -   population_total: 95 (0.55%)
+2026-01-02 17:10:00,887 - __main__ - INFO - Detecting missing values...
+2026-01-02 17:10:00,894 - __main__ - INFO - ✓ No missing values found
+2026-01-02 17:10:00,898 - __main__ - INFO - ✓ Quality report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/quality_report.md
+2026-01-02 17:10:00,898 - __main__ - INFO - Generating run metadata...
+2026-01-02 17:10:00,901 - __main__ - INFO - ✓ Run metadata saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/run_metadata.json
+2026-01-02 17:10:00,901 - __main__ - INFO - 
+======================================================================
+2026-01-02 17:10:00,901 - __main__ - INFO - ✅ CLEANING COMPLETE
+2026-01-02 17:10:00,901 - __main__ - INFO -    Output: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 17:10:00,901 - __main__ - INFO -    Records: 14,105
+2026-01-02 17:10:00,901 - __main__ - INFO -    Countries: 217
+2026-01-02 17:10:00,901 - __main__ - INFO - ======================================================================
+2026-01-02 17:58:14,969 - __main__ - INFO - ======================================================================
+2026-01-02 17:58:14,970 - __main__ - INFO - WORLD BANK POPULATION DATA CLEANING
+2026-01-02 17:58:14,970 - __main__ - INFO - Version: 2.0.0
+2026-01-02 17:58:14,970 - __main__ - INFO - Run Time: 2026-01-02 17:58:14
+2026-01-02 17:58:14,970 - __main__ - INFO - ======================================================================
+2026-01-02 17:58:14,971 - __main__ - INFO - 
+Loading config: /home/drewai/fellowship-practice/population-data-pipeline/config/cleaning_config.yaml
+2026-01-02 17:58:14,973 - __main__ - INFO - ✓ Config loaded
+2026-01-02 17:58:14,973 - __main__ - INFO - 
+Loading raw data: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-02 17:58:15,015 - __main__ - INFO - ✓ Loaded 17,290 rows × 5 columns
+2026-01-02 17:58:15,016 - __main__ - INFO - ======================================================================
+2026-01-02 17:58:15,016 - __main__ - INFO - STARTING DATA CLEANING PIPELINE
+2026-01-02 17:58:15,016 - __main__ - INFO - ======================================================================
+2026-01-02 17:58:15,016 - __main__ - INFO - 
+Step 1: Removing duplicates...
+2026-01-02 17:58:15,027 - __main__ - INFO - ✓ No duplicates found
+2026-01-02 17:58:15,027 - __main__ - INFO - 
+Step 2: Normalizing strings...
+2026-01-02 17:58:15,071 - __main__ - INFO - ✓ Normalized 3 string columns
+2026-01-02 17:58:15,071 - __main__ - INFO - 
+Step 3: Converting data types...
+2026-01-02 17:58:15,071 - __main__ - INFO - 
+Step 4: Filtering to countries (using country_iso3)...
+2026-01-02 17:58:15,083 - __main__ - INFO - ✓ Filtered from 266 to 217 entities
+2026-01-02 17:58:15,083 - __main__ - INFO -   Removed 49 aggregates (3,185 rows)
+2026-01-02 17:58:15,083 - __main__ - INFO - 
+Step 5: Handling missing values...
+2026-01-02 17:58:15,084 - __main__ - INFO - Detecting missing values...
+2026-01-02 17:58:15,087 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 17:58:15,088 - __main__ - INFO -   population_total: 30 (0.21%)
+2026-01-02 17:58:15,091 - __main__ - INFO -   population_total: Imputed 30 values using median
+2026-01-02 17:58:15,091 - __main__ - INFO - 
+Step 6: Detecting outliers...
+2026-01-02 17:58:15,093 - __main__ - INFO -   population_total (IQR): Found 1,925 outliers
+2026-01-02 17:58:15,094 - __main__ - INFO -   Added outlier flag column: population_total_is_outlier
+2026-01-02 17:58:15,094 - __main__ - INFO - 
+Step 7: Adding derived fields...
+2026-01-02 17:58:15,099 - __main__ - INFO - ✓ Derived fields added: decade, has_population_data, data_quality_score
+2026-01-02 17:58:15,100 - __main__ - INFO - 
+✓ Cleaning pipeline complete
+2026-01-02 17:58:15,100 - __main__ - INFO - 
+Validation:
+2026-01-02 17:58:15,100 - __main__ - INFO -   Input rows: 17,290
+2026-01-02 17:58:15,100 - __main__ - INFO -   Output rows: 14,105
+2026-01-02 17:58:15,100 - __main__ - INFO -   Countries: 217
+2026-01-02 17:58:15,101 - __main__ - INFO -   Year range: 1960 - 2024
+2026-01-02 17:58:15,101 - __main__ - INFO -   Avg quality score: 100.0/100
+2026-01-02 17:58:15,101 - __main__ - INFO - 
+Saving processed data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 17:58:15,124 - __main__ - INFO - ✓ Saved: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 17:58:15,124 - __main__ - INFO - 
+Saving partitioned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_partitioned.parquet
+2026-01-02 17:58:15,150 - __main__ - INFO - ✓ Saved partitioned by decade
+2026-01-02 17:58:15,150 - __main__ - INFO - 
+Generating quality report...
+2026-01-02 17:58:15,150 - __main__ - INFO - Detecting missing values...
+2026-01-02 17:58:15,155 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 17:58:15,155 - __main__ - INFO -   population_total: 95 (0.55%)
+2026-01-02 17:58:15,155 - __main__ - INFO - Detecting missing values...
+2026-01-02 17:58:15,160 - __main__ - INFO - ✓ No missing values found
+2026-01-02 17:58:15,163 - __main__ - INFO - ✓ Quality report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/quality_report.md
+2026-01-02 17:58:15,163 - __main__ - INFO - Generating run metadata...
+2026-01-02 17:58:15,164 - __main__ - INFO - ✓ Run metadata saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/run_metadata.json
+2026-01-02 17:58:15,164 - __main__ - INFO - 
+======================================================================
+2026-01-02 17:58:15,164 - __main__ - INFO - ✅ CLEANING COMPLETE
+2026-01-02 17:58:15,164 - __main__ - INFO -    Output: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 17:58:15,164 - __main__ - INFO -    Records: 14,105
+2026-01-02 17:58:15,165 - __main__ - INFO -    Countries: 217
+2026-01-02 17:58:15,165 - __main__ - INFO - ======================================================================
+2026-01-02 19:20:53,870 - __main__ - INFO - ======================================================================
+2026-01-02 19:20:53,871 - __main__ - INFO - WORLD BANK POPULATION DATA CLEANING
+2026-01-02 19:20:53,871 - __main__ - INFO - Version: 2.0.0
+2026-01-02 19:20:53,871 - __main__ - INFO - Run Time: 2026-01-02 19:20:53
+2026-01-02 19:20:53,871 - __main__ - INFO - ======================================================================
+2026-01-02 19:20:53,871 - __main__ - INFO - 
+Loading config: /home/drewai/fellowship-practice/population-data-pipeline/config/cleaning_config.yaml
+2026-01-02 19:20:53,875 - __main__ - INFO - ✓ Config loaded
+2026-01-02 19:20:53,875 - __main__ - INFO - 
+Loading raw data: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-02 19:20:53,913 - __main__ - INFO - ✓ Loaded 17,290 rows × 5 columns
+2026-01-02 19:20:53,913 - __main__ - INFO - ======================================================================
+2026-01-02 19:20:53,913 - __main__ - INFO - STARTING DATA CLEANING PIPELINE
+2026-01-02 19:20:53,913 - __main__ - INFO - ======================================================================
+2026-01-02 19:20:53,913 - __main__ - INFO - 
+Step 1: Removing duplicates...
+2026-01-02 19:20:53,926 - __main__ - INFO - ✓ No duplicates found
+2026-01-02 19:20:53,926 - __main__ - INFO - 
+Step 2: Normalizing strings...
+2026-01-02 19:20:53,966 - __main__ - INFO - ✓ Normalized 3 string columns
+2026-01-02 19:20:53,966 - __main__ - INFO - 
+Step 3: Converting data types...
+2026-01-02 19:20:53,967 - __main__ - INFO - 
+Step 4: Filtering to countries (using country_iso3)...
+2026-01-02 19:20:53,976 - __main__ - INFO - ✓ Filtered from 266 to 217 entities
+2026-01-02 19:20:53,976 - __main__ - INFO -   Removed 49 aggregates (3,185 rows)
+2026-01-02 19:20:53,977 - __main__ - INFO - 
+Step 5: Handling missing values...
+2026-01-02 19:20:53,977 - __main__ - INFO - Detecting missing values...
+2026-01-02 19:20:53,982 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 19:20:53,982 - __main__ - INFO -   population_total: 30 (0.21%)
+2026-01-02 19:20:53,985 - __main__ - INFO -   population_total: Imputed 30 values using median
+2026-01-02 19:20:53,986 - __main__ - INFO - 
+Step 6: Detecting outliers...
+2026-01-02 19:20:54,051 - __main__ - INFO -   population_total (IQR by year): Found 1,773 outliers
+2026-01-02 19:20:54,051 - __main__ - INFO -   Added outlier flag column: population_total_is_outlier
+2026-01-02 19:20:54,052 - __main__ - INFO - 
+Step 7: Adding derived fields...
+2026-01-02 19:20:54,057 - __main__ - INFO - ✓ Derived fields added: decade, has_population_data, data_quality_score
+2026-01-02 19:20:54,057 - __main__ - INFO - 
+✓ Cleaning pipeline complete
+2026-01-02 19:20:54,057 - __main__ - INFO - 
+Validation:
+2026-01-02 19:20:54,057 - __main__ - INFO -   Input rows: 17,290
+2026-01-02 19:20:54,057 - __main__ - INFO -   Output rows: 14,105
+2026-01-02 19:20:54,058 - __main__ - INFO -   Countries: 217
+2026-01-02 19:20:54,058 - __main__ - INFO -   Year range: 1960 - 2024
+2026-01-02 19:20:54,059 - __main__ - INFO -   Avg quality score: 100.0/100
+2026-01-02 19:20:54,059 - __main__ - INFO - 
+Saving processed data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 19:20:54,077 - __main__ - INFO - ✓ Saved: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 19:20:54,078 - __main__ - INFO - 
+Saving partitioned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_partitioned.parquet
+2026-01-02 19:20:54,103 - __main__ - INFO - ✓ Saved partitioned by decade
+2026-01-02 19:20:54,104 - __main__ - INFO - 
+Generating quality report...
+2026-01-02 19:20:54,104 - __main__ - INFO - Detecting missing values...
+2026-01-02 19:20:54,108 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 19:20:54,109 - __main__ - INFO -   population_total: 95 (0.55%)
+2026-01-02 19:20:54,109 - __main__ - INFO - Detecting missing values...
+2026-01-02 19:20:54,115 - __main__ - INFO - ✓ No missing values found
+2026-01-02 19:20:54,118 - __main__ - INFO - ✓ Quality report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/quality_report.md
+2026-01-02 19:20:54,118 - __main__ - INFO - Generating run metadata...
+2026-01-02 19:20:54,119 - __main__ - INFO - ✓ Run metadata saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/run_metadata.json
+2026-01-02 19:20:54,119 - __main__ - INFO - 
+======================================================================
+2026-01-02 19:20:54,119 - __main__ - INFO - ✅ CLEANING COMPLETE
+2026-01-02 19:20:54,119 - __main__ - INFO -    Output: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 19:20:54,119 - __main__ - INFO -    Records: 14,105
+2026-01-02 19:20:54,120 - __main__ - INFO -    Countries: 217
+2026-01-02 19:20:54,120 - __main__ - INFO - ======================================================================
+2026-01-02 19:31:33,285 - __main__ - INFO - ======================================================================
+2026-01-02 19:31:33,285 - __main__ - INFO - WORLD BANK POPULATION DATA CLEANING
+2026-01-02 19:31:33,285 - __main__ - INFO - Version: 2.0.0
+2026-01-02 19:31:33,285 - __main__ - INFO - Run Time: 2026-01-02 19:31:33
+2026-01-02 19:31:33,285 - __main__ - INFO - ======================================================================
+2026-01-02 19:31:33,285 - __main__ - INFO - 
+Loading config: /home/drewai/fellowship-practice/population-data-pipeline/config/cleaning_config.yaml
+2026-01-02 19:31:33,289 - __main__ - INFO - ✓ Config loaded
+2026-01-02 19:31:33,289 - __main__ - INFO - 
+Loading raw data: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-02 19:31:33,413 - __main__ - INFO - ✓ Loaded 17,290 rows × 5 columns
+2026-01-02 19:31:33,413 - __main__ - INFO - ======================================================================
+2026-01-02 19:31:33,413 - __main__ - INFO - STARTING DATA CLEANING PIPELINE
+2026-01-02 19:31:33,413 - __main__ - INFO - ======================================================================
+2026-01-02 19:31:33,413 - __main__ - INFO - 
+Step 1: Removing duplicates...
+2026-01-02 19:31:33,440 - __main__ - INFO - ✓ No duplicates found
+2026-01-02 19:31:33,440 - __main__ - INFO - 
+Step 2: Normalizing strings...
+2026-01-02 19:31:33,491 - __main__ - INFO - ✓ Normalized 3 string columns
+2026-01-02 19:31:33,491 - __main__ - INFO - 
+Step 3: Converting data types...
+2026-01-02 19:31:33,491 - __main__ - INFO - 
+Step 4: Filtering to countries (using country_iso3)...
+2026-01-02 19:31:33,503 - __main__ - INFO - ✓ Filtered from 266 to 217 entities
+2026-01-02 19:31:33,503 - __main__ - INFO -   Removed 49 aggregates (3,185 rows)
+2026-01-02 19:31:33,503 - __main__ - INFO - 
+Step 5: Handling missing values...
+2026-01-02 19:31:33,504 - __main__ - INFO - Detecting missing values...
+2026-01-02 19:31:33,510 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 19:31:33,511 - __main__ - INFO -   population_total: 30 (0.21%)
+2026-01-02 19:31:33,513 - __main__ - INFO -   population_total: Imputed 30 values using median
+2026-01-02 19:31:33,513 - __main__ - INFO - 
+Step 6: Detecting outliers...
+2026-01-02 19:31:33,580 - __main__ - INFO -   population_total (IQR by year): Found 1,773 outliers
+2026-01-02 19:31:33,581 - __main__ - INFO -   Added outlier flag column: population_total_is_outlier
+2026-01-02 19:31:33,581 - __main__ - INFO - 
+Step 7: Adding derived fields...
+2026-01-02 19:31:33,585 - __main__ - INFO - ✓ Derived fields added: decade, has_population_data, data_quality_score
+2026-01-02 19:31:33,585 - __main__ - INFO - 
+✓ Cleaning pipeline complete
+2026-01-02 19:31:33,586 - __main__ - INFO - 
+Validation:
+2026-01-02 19:31:33,586 - __main__ - INFO -   Input rows: 17,290
+2026-01-02 19:31:33,586 - __main__ - INFO -   Output rows: 14,105
+2026-01-02 19:31:33,586 - __main__ - INFO -   Countries: 217
+2026-01-02 19:31:33,586 - __main__ - INFO -   Year range: 1960 - 2024
+2026-01-02 19:31:33,587 - __main__ - INFO -   Avg quality score: 100.0/100
+2026-01-02 19:31:33,587 - __main__ - INFO - 
+Saving processed data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 19:31:33,608 - __main__ - INFO - ✓ Saved: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 19:31:33,608 - __main__ - INFO - 
+Saving partitioned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_partitioned.parquet
+2026-01-02 19:31:33,634 - __main__ - INFO - ✓ Saved partitioned by decade
+2026-01-02 19:31:33,634 - __main__ - INFO - 
+Generating quality report...
+2026-01-02 19:31:33,634 - __main__ - INFO - Detecting missing values...
+2026-01-02 19:31:33,639 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 19:31:33,639 - __main__ - INFO -   population_total: 95 (0.55%)
+2026-01-02 19:31:33,640 - __main__ - INFO - Detecting missing values...
+2026-01-02 19:31:33,646 - __main__ - INFO - ✓ No missing values found
+2026-01-02 19:31:33,649 - __main__ - INFO - ✓ Quality report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/quality_report.md
+2026-01-02 19:31:33,649 - __main__ - INFO - Generating run metadata...
+2026-01-02 19:31:33,650 - __main__ - INFO - ✓ Run metadata saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/run_metadata.json
+2026-01-02 19:31:33,650 - __main__ - INFO - 
+======================================================================
+2026-01-02 19:31:33,650 - __main__ - INFO - ✅ CLEANING COMPLETE
+2026-01-02 19:31:33,651 - __main__ - INFO -    Output: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 19:31:33,651 - __main__ - INFO -    Records: 14,105
+2026-01-02 19:31:33,651 - __main__ - INFO -    Countries: 217
+2026-01-02 19:31:33,651 - __main__ - INFO - ======================================================================
+2026-01-02 20:18:28,952 - __main__ - INFO - ======================================================================
+2026-01-02 20:18:28,953 - __main__ - INFO - WORLD BANK POPULATION DATA CLEANING
+2026-01-02 20:18:28,953 - __main__ - INFO - Version: 2.0.0
+2026-01-02 20:18:28,953 - __main__ - INFO - Run Time: 2026-01-02 20:18:28
+2026-01-02 20:18:28,953 - __main__ - INFO - ======================================================================
+2026-01-02 20:18:28,953 - __main__ - INFO - 
+Loading config: /home/drewai/fellowship-practice/population-data-pipeline/config/cleaning_config.yaml
+2026-01-02 20:18:28,955 - __main__ - INFO - ✓ Config loaded
+2026-01-02 20:18:28,955 - __main__ - INFO - 
+Loading raw data: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-02 20:18:28,991 - __main__ - INFO - ✓ Loaded 17,290 rows × 5 columns
+2026-01-02 20:18:28,991 - __main__ - INFO - ======================================================================
+2026-01-02 20:18:28,991 - __main__ - INFO - STARTING DATA CLEANING PIPELINE
+2026-01-02 20:18:28,991 - __main__ - INFO - ======================================================================
+2026-01-02 20:18:28,991 - __main__ - INFO - 
+Step 1: Removing duplicates...
+2026-01-02 20:18:29,003 - __main__ - INFO - ✓ No duplicates found
+2026-01-02 20:18:29,003 - __main__ - INFO - 
+Step 2: Normalizing strings...
+2026-01-02 20:18:29,042 - __main__ - INFO - ✓ Normalized 3 string columns
+2026-01-02 20:18:29,042 - __main__ - INFO - 
+Step 3: Converting data types...
+2026-01-02 20:18:29,043 - __main__ - INFO - 
+Step 4: Filtering to countries (using country_iso3)...
+2026-01-02 20:18:29,049 - __main__ - INFO - ✓ Filtered from 266 to 217 entities
+2026-01-02 20:18:29,049 - __main__ - INFO -   Removed 49 aggregates (3,185 rows)
+2026-01-02 20:18:29,050 - __main__ - INFO - 
+Step 5: Handling missing values...
+2026-01-02 20:18:29,050 - __main__ - INFO - Detecting missing values...
+2026-01-02 20:18:29,056 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 20:18:29,056 - __main__ - INFO -   population_total: 30 (0.21%)
+2026-01-02 20:18:29,060 - __main__ - INFO -   population_total: Imputed 30 values using median
+2026-01-02 20:18:29,060 - __main__ - INFO - 
+Step 6: Detecting outliers...
+2026-01-02 20:18:29,124 - __main__ - INFO -   population_total (IQR by year): Found 1,773 outliers
+2026-01-02 20:18:29,125 - __main__ - INFO -   Added outlier flag column: population_total_is_outlier
+2026-01-02 20:18:29,125 - __main__ - INFO - 
+Step 7: Adding derived fields...
+2026-01-02 20:18:29,130 - __main__ - INFO - ✓ Derived fields added: decade, has_population_data, data_quality_score
+2026-01-02 20:18:29,130 - __main__ - INFO - 
+✓ Cleaning pipeline complete
+2026-01-02 20:18:29,130 - __main__ - INFO - 
+Validation:
+2026-01-02 20:18:29,130 - __main__ - INFO -   Input rows: 17,290
+2026-01-02 20:18:29,130 - __main__ - INFO -   Output rows: 14,105
+2026-01-02 20:18:29,130 - __main__ - INFO -   Countries: 217
+2026-01-02 20:18:29,131 - __main__ - INFO -   Year range: 1960 - 2024
+2026-01-02 20:18:29,131 - __main__ - INFO -   Avg quality score: 100.0/100
+2026-01-02 20:18:29,131 - __main__ - INFO - 
+Saving processed data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 20:18:29,158 - __main__ - INFO - ✓ Saved: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 20:18:29,158 - __main__ - INFO - 
+Saving partitioned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_partitioned.parquet
+2026-01-02 20:18:29,182 - __main__ - INFO - ✓ Saved partitioned by decade
+2026-01-02 20:18:29,182 - __main__ - INFO - 
+Generating quality report...
+2026-01-02 20:18:29,183 - __main__ - INFO - Detecting missing values...
+2026-01-02 20:18:29,188 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-02 20:18:29,188 - __main__ - INFO -   population_total: 95 (0.55%)
+2026-01-02 20:18:29,188 - __main__ - INFO - Detecting missing values...
+2026-01-02 20:18:29,194 - __main__ - INFO - ✓ No missing values found
+2026-01-02 20:18:29,196 - __main__ - INFO - ✓ Quality report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/quality_report.md
+2026-01-02 20:18:29,196 - __main__ - INFO - Generating run metadata...
+2026-01-02 20:18:29,198 - __main__ - INFO - ✓ Run metadata saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/run_metadata.json
+2026-01-02 20:18:29,198 - __main__ - INFO - 
+======================================================================
+2026-01-02 20:18:29,198 - __main__ - INFO - ✅ CLEANING COMPLETE
+2026-01-02 20:18:29,198 - __main__ - INFO -    Output: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-02 20:18:29,198 - __main__ - INFO -    Records: 14,105
+2026-01-02 20:18:29,199 - __main__ - INFO -    Countries: 217
+2026-01-02 20:18:29,199 - __main__ - INFO - ======================================================================
+2026-01-04 03:51:11,887 - __main__ - INFO - ======================================================================
+2026-01-04 03:51:11,888 - __main__ - INFO - WORLD BANK POPULATION DATA CLEANING
+2026-01-04 03:51:11,888 - __main__ - INFO - Version: 2.0.0
+2026-01-04 03:51:11,888 - __main__ - INFO - Run Time: 2026-01-04 03:51:11
+2026-01-04 03:51:11,888 - __main__ - INFO - ======================================================================
+2026-01-04 03:51:11,888 - __main__ - INFO - 
+Loading config: /home/drewai/fellowship-practice/population-data-pipeline/config/cleaning_config.yaml
+2026-01-04 03:51:11,891 - __main__ - INFO - ✓ Config loaded
+2026-01-04 03:51:11,891 - __main__ - INFO - 
+Loading raw data: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-04 03:51:12,001 - __main__ - INFO - ✓ Loaded 17,290 rows × 5 columns
+2026-01-04 03:51:12,001 - __main__ - INFO - ======================================================================
+2026-01-04 03:51:12,001 - __main__ - INFO - STARTING DATA CLEANING PIPELINE
+2026-01-04 03:51:12,001 - __main__ - INFO - ======================================================================
+2026-01-04 03:51:12,001 - __main__ - INFO - 
+Step 1: Removing duplicates...
+2026-01-04 03:51:12,027 - __main__ - INFO - ✓ No duplicates found
+2026-01-04 03:51:12,027 - __main__ - INFO - 
+Step 2: Normalizing strings...
+2026-01-04 03:51:12,070 - __main__ - INFO - ✓ Normalized 3 string columns
+2026-01-04 03:51:12,071 - __main__ - INFO - 
+Step 3: Converting data types...
+2026-01-04 03:51:12,071 - __main__ - INFO - 
+Step 4: Filtering to countries (using country_iso3)...
+2026-01-04 03:51:12,084 - __main__ - INFO - ✓ Filtered from 266 to 217 entities
+2026-01-04 03:51:12,084 - __main__ - INFO -   Removed 49 aggregates (3,185 rows)
+2026-01-04 03:51:12,085 - __main__ - INFO - 
+Step 5: Handling missing values...
+2026-01-04 03:51:12,085 - __main__ - INFO - Detecting missing values...
+2026-01-04 03:51:12,091 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-04 03:51:12,091 - __main__ - INFO -   population_total: 30 (0.21%)
+2026-01-04 03:51:12,094 - __main__ - INFO -   population_total: Imputed 30 values using median
+2026-01-04 03:51:12,094 - __main__ - INFO - 
+Step 6: Detecting outliers...
+2026-01-04 03:51:12,159 - __main__ - INFO -   population_total (IQR by year): Found 1,773 outliers
+2026-01-04 03:51:12,160 - __main__ - INFO -   Added outlier flag column: population_total_is_outlier
+2026-01-04 03:51:12,160 - __main__ - INFO - 
+Step 7: Adding derived fields...
+2026-01-04 03:51:12,165 - __main__ - INFO - ✓ Derived fields added: decade, has_population_data, data_quality_score
+2026-01-04 03:51:12,165 - __main__ - INFO - 
+✓ Cleaning pipeline complete
+2026-01-04 03:51:12,165 - __main__ - INFO - 
+Validation:
+2026-01-04 03:51:12,165 - __main__ - INFO -   Input rows: 17,290
+2026-01-04 03:51:12,165 - __main__ - INFO -   Output rows: 14,105
+2026-01-04 03:51:12,165 - __main__ - INFO -   Countries: 217
+2026-01-04 03:51:12,166 - __main__ - INFO -   Year range: 1960 - 2024
+2026-01-04 03:51:12,166 - __main__ - INFO -   Avg quality score: 100.0/100
+2026-01-04 03:51:12,166 - __main__ - INFO - 
+Saving processed data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-04 03:51:12,193 - __main__ - INFO - ✓ Saved: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-04 03:51:12,193 - __main__ - INFO - 
+Saving partitioned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_partitioned.parquet
+2026-01-04 03:51:12,219 - __main__ - INFO - ✓ Saved partitioned by decade
+2026-01-04 03:51:12,219 - __main__ - INFO - 
+Generating quality report...
+2026-01-04 03:51:12,220 - __main__ - INFO - Detecting missing values...
+2026-01-04 03:51:12,225 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-04 03:51:12,226 - __main__ - INFO -   population_total: 95 (0.55%)
+2026-01-04 03:51:12,226 - __main__ - INFO - Detecting missing values...
+2026-01-04 03:51:12,233 - __main__ - INFO - ✓ No missing values found
+2026-01-04 03:51:12,236 - __main__ - INFO - ✓ Quality report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/quality_report.md
+2026-01-04 03:51:12,236 - __main__ - INFO - Generating run metadata...
+2026-01-04 03:51:12,238 - __main__ - INFO - ✓ Run metadata saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/run_metadata.json
+2026-01-04 03:51:12,238 - __main__ - INFO - 
+======================================================================
+2026-01-04 03:51:12,238 - __main__ - INFO - ✅ CLEANING COMPLETE
+2026-01-04 03:51:12,238 - __main__ - INFO -    Output: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-04 03:51:12,238 - __main__ - INFO -    Records: 14,105
+2026-01-04 03:51:12,239 - __main__ - INFO -    Countries: 217
+2026-01-04 03:51:12,239 - __main__ - INFO - ======================================================================
+2026-01-04 03:59:35,652 - __main__ - INFO - ======================================================================
+2026-01-04 03:59:35,652 - __main__ - INFO - WORLD BANK POPULATION DATA CLEANING
+2026-01-04 03:59:35,652 - __main__ - INFO - Version: 2.0.0
+2026-01-04 03:59:35,653 - __main__ - INFO - Run Time: 2026-01-04 03:59:35
+2026-01-04 03:59:35,653 - __main__ - INFO - ======================================================================
+2026-01-04 03:59:35,653 - __main__ - INFO - 
+Loading config: /home/drewai/fellowship-practice/population-data-pipeline/config/cleaning_config.yaml
+2026-01-04 03:59:35,655 - __main__ - INFO - ✓ Config loaded
+2026-01-04 03:59:35,655 - __main__ - INFO - 
+Loading raw data: /home/drewai/fellowship-practice/population-data-pipeline/data/raw/population_total_raw.parquet
+2026-01-04 03:59:35,789 - __main__ - INFO - ✓ Loaded 17,290 rows × 5 columns
+2026-01-04 03:59:35,790 - __main__ - INFO - ======================================================================
+2026-01-04 03:59:35,790 - __main__ - INFO - STARTING DATA CLEANING PIPELINE
+2026-01-04 03:59:35,790 - __main__ - INFO - ======================================================================
+2026-01-04 03:59:35,790 - __main__ - INFO - 
+Step 1: Removing duplicates...
+2026-01-04 03:59:35,813 - __main__ - INFO - ✓ No duplicates found
+2026-01-04 03:59:35,813 - __main__ - INFO - 
+Step 2: Normalizing strings...
+2026-01-04 03:59:35,851 - __main__ - INFO - ✓ Normalized 3 string columns
+2026-01-04 03:59:35,851 - __main__ - INFO - 
+Step 3: Converting data types...
+2026-01-04 03:59:35,852 - __main__ - INFO - 
+Step 4: Filtering to countries (using country_iso3)...
+2026-01-04 03:59:35,865 - __main__ - INFO - ✓ Filtered from 266 to 217 entities
+2026-01-04 03:59:35,865 - __main__ - INFO -   Removed 49 aggregates (3,185 rows)
+2026-01-04 03:59:35,865 - __main__ - INFO - 
+Step 5: Handling missing values...
+2026-01-04 03:59:35,866 - __main__ - INFO - Detecting missing values...
+2026-01-04 03:59:35,873 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-04 03:59:35,873 - __main__ - INFO -   population_total: 30 (0.21%)
+2026-01-04 03:59:35,876 - __main__ - INFO -   population_total: Imputed 30 values using median
+2026-01-04 03:59:35,876 - __main__ - INFO - 
+Step 6: Detecting outliers...
+2026-01-04 03:59:35,946 - __main__ - INFO -   population_total (IQR by year): Found 1,773 outliers
+2026-01-04 03:59:35,946 - __main__ - INFO -   Added outlier flag column: population_total_is_outlier
+2026-01-04 03:59:35,947 - __main__ - INFO - 
+Step 7: Adding derived fields...
+2026-01-04 03:59:35,951 - __main__ - INFO - ✓ Derived fields added: decade, has_population_data, data_quality_score
+2026-01-04 03:59:35,952 - __main__ - INFO - 
+✓ Cleaning pipeline complete
+2026-01-04 03:59:35,952 - __main__ - INFO - 
+Validation:
+2026-01-04 03:59:35,952 - __main__ - INFO -   Input rows: 17,290
+2026-01-04 03:59:35,953 - __main__ - INFO -   Output rows: 14,105
+2026-01-04 03:59:35,953 - __main__ - INFO -   Countries: 217
+2026-01-04 03:59:35,954 - __main__ - INFO -   Year range: 1960 - 2024
+2026-01-04 03:59:35,954 - __main__ - INFO -   Avg quality score: 100.0/100
+2026-01-04 03:59:35,954 - __main__ - INFO - 
+Saving processed data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-04 03:59:35,974 - __main__ - INFO - ✓ Saved: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-04 03:59:35,974 - __main__ - INFO - 
+Saving partitioned data: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_partitioned.parquet
+2026-01-04 03:59:36,000 - __main__ - INFO - ✓ Saved partitioned by decade
+2026-01-04 03:59:36,000 - __main__ - INFO - 
+Generating quality report...
+2026-01-04 03:59:36,000 - __main__ - INFO - Detecting missing values...
+2026-01-04 03:59:36,005 - __main__ - INFO - Found missing values in 1 columns:
+2026-01-04 03:59:36,006 - __main__ - INFO -   population_total: 95 (0.55%)
+2026-01-04 03:59:36,006 - __main__ - INFO - Detecting missing values...
+2026-01-04 03:59:36,013 - __main__ - INFO - ✓ No missing values found
+2026-01-04 03:59:36,017 - __main__ - INFO - ✓ Quality report saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/quality_report.md
+2026-01-04 03:59:36,017 - __main__ - INFO - Generating run metadata...
+2026-01-04 03:59:36,019 - __main__ - INFO - ✓ Run metadata saved: /home/drewai/fellowship-practice/population-data-pipeline/reports/run_metadata.json
+2026-01-04 03:59:36,019 - __main__ - INFO - 
+======================================================================
+2026-01-04 03:59:36,019 - __main__ - INFO - ✅ CLEANING COMPLETE
+2026-01-04 03:59:36,019 - __main__ - INFO -    Output: /home/drewai/fellowship-practice/population-data-pipeline/data/processed/population_total_processed.parquet
+2026-01-04 03:59:36,019 - __main__ - INFO -    Records: 14,105
+2026-01-04 03:59:36,020 - __main__ - INFO -    Countries: 217
+2026-01-04 03:59:36,020 - __main__ - INFO - ======================================================================
